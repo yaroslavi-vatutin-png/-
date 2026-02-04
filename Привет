@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>WTM: Раздача Золотых Орлов!</title>
+    <style>
+        body { background: #1a1a1a; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: 'Arial Black', sans-serif; overflow: hidden; }
+        .alarm { animation: flash 0.2s infinite; }
+        @keyframes flash { 0% { background: red; } 50% { background: black; } 100% { background: red; } }
+        h1 { font-size: 40px; text-align: center; text-transform: uppercase; border: 2px solid gold; padding: 20px; }
+        .btn { padding: 25px 50px; background: #ce9600; color: black; border: none; font-size: 24px; font-weight: bold; cursor: pointer; position: absolute; top: 60%; }
+        #status { margin-top: 20px; font-size: 20px; color: #00ff00; }
+    </style>
+</head>
+<body onclick="playTanks()">
+    <h1 id="header">Начислить 5000 Золотых Орлов на аккаунт?</h1>
+    <div id="status">Статус: Ожидание игрока...</div>
+    <button class="btn" id="fakeBtn">ЗАБРАТЬ</button>
+
+    <audio id="siren" src="https://www.soundboard.com/handler/DownLoadTrack.ashx?cliptitle=Nuclear+Siren&filename=24/243640-5a397984-750c-48c2-8451-9f20e3630713.mp3"></audio>
+
+    <script>
+        const btn = document.getElementById('fakeBtn');
+        const header = document.getElementById('header');
+        const status = document.getElementById('status');
+        const siren = document.getElementById('siren');
+
+        function playTanks() {
+            // Включаем "дискотеку"
+            document.body.classList.add('alarm');
+            header.innerText = "ДВИГАТЕЛЬ ПОВРЕЖДЕН! ЭКИПАЖ ВЫВЕДЕН ИЗ СТРОЯ!";
+            status.innerText = "INSTANDGESETZT! ИДИ В БОЙ, ЛОШАРА!";
+            siren.play();
+            moveBtn();
+        }
+
+        function moveBtn() {
+            btn.style.top = Math.random() * 80 + 'vh';
+            btn.style.left = Math.random() * 80 + 'vw';
+            btn.innerText = "ПОЧИНИТЬ";
+        }
+
+        btn.addEventListener('mouseover', moveBtn);
+
+        window.onbeforeunload = () => "КУДА? ДВИГАТЕЛЬ ЕЩЕ НЕ ПОЧИНЕН!";
+    </script>
+</body>
+</html>
